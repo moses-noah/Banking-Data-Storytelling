@@ -33,7 +33,7 @@ I utilized advanced DAX patterns to handle dynamic formatting and risk categoriz
 
 **1. Automated Loan Risk Tiering:**
 Classified customers based on their Loan-to-Deposit ratio to flag high-risk borrowers automatically.
-```dax
+```
 Loan Risk Tier = SWITCH(
     TRUE(),
     [Loan to Deposit Ratio] > 1000, "🚨 Critical Risk",
@@ -42,8 +42,11 @@ Loan Risk Tier = SWITCH(
     [Loan to Deposit Ratio] > 0,    "✅ Low Risk",
     "No Risk"
 )
+```
+
 **2. Dynamic Currency Formatting:**
 Power BI cards do not natively support the Naira (₦) symbol with dynamic scaling (K, M, B). I created a measure to handle this.
+```
 Dynamic Loan Display = 
 VAR amt = SUM(Loan[Bank Loans])
 RETURN SWITCH(
@@ -52,6 +55,7 @@ RETURN SWITCH(
     amt >= 1_000_000,     FORMAT(amt / 1_000_000, "₦#,0.00") & "M",
     FORMAT(amt, "₦#,0.00")
 )
+```
 
 📊 Key Insights
 
